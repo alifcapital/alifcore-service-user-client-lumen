@@ -15,7 +15,9 @@ class UserGeneric extends GenericUser
      */
     public function getRoles(): array
     {
-        return $this->attributes['roles'];
+        $roles = $this->attributes['roles'] ?? [];
+
+        return is_array($roles) ? $roles : [];
     }
 
 }

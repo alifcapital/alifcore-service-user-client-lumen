@@ -1,7 +1,7 @@
 User Service lumen client Package
 ==========
 
-User Client 0.1 for Lumen 8
+User Client for Lumen 9 (PHP >= 8.2)
 
 Installation
 ============
@@ -37,9 +37,21 @@ $app->configure('user_client');
 add this line in Environments (.env):
 ```dotenv
 USER_CLIENT_SERVICE_NAME=alif-shop-settings #(every service had unique service_name)
-USER_SERVICE_BASE_URL={url}/service_user #(URL of user service)
-USER_CLIENT_PUBLIC_KEY_TTL=60 #CACHE IN SECOUNDS 
+USER_SERVICE_BASE_URL=https://{host}/service_user #(URL of user service, https only)
+USER_CLIENT_PUBLIC_KEY_TTL=60 #cache in seconds; after it the key is re-fetched (key rotation)
+USER_CLIENT_LEEWAY=0 #allowed clock skew in seconds for exp/nbf/iat
 ```
+
+Optional:
+```dotenv
+# Pin the RSA public key (PEM, "\n" allowed for line breaks) - it will never be fetched over the network
+USER_CLIENT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
+# Allow plain http:// USER_SERVICE_BASE_URL - local development only!
+USER_CLIENT_ALLOW_INSECURE_URL=false
+```
+
+Tokens must contain `exp`; `nbf`/`iat` (if present) are validated too.
+If the user service is unavailable, the last known key from the DB is used.
 
 migrate:
 ```php

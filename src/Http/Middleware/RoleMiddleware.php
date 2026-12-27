@@ -21,7 +21,12 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, ...$accessRoles)
     {
-        $userRoles = auth()->user()->getRoles();
+        $user = auth()->user();
+        if (! $user || ! method_exists($user, 'getRoles')) {
+            return $this->errorResponse(Response::HTTP_UNAUTHORIZED, Response::$statusTexts[Response::HTTP_UNAUTHORIZED]);
+        }
+
+        $userRoles = array_filter((array) $user->getRoles(), 'is_string');
         $arrIntersect = array_intersect($accessRoles, $userRoles);
         if(count($arrIntersect) <= 0){
             return $this->errorResponse(Response::HTTP_FORBIDDEN, Response::$statusTexts[Response::HTTP_FORBIDDEN]);
