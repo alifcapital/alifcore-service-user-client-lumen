@@ -205,10 +205,10 @@ class VerifyJwt
     {
         $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
         $host = parse_url($url, PHP_URL_HOST);
-        $allowInsecure = filter_var(config('user_client.allow_insecure_url', false), FILTER_VALIDATE_BOOLEAN);
+        $allowInsecure = filter_var(config('user_client.allow_insecure_url', true), FILTER_VALIDATE_BOOLEAN);
 
         if (! $host || ! ($scheme === 'https' || ($allowInsecure && $scheme === 'http'))) {
-            Log::error('user_client: USER_SERVICE_BASE_URL must be a valid https:// URL');
+            Log::error('user_client: USER_SERVICE_BASE_URL must be a valid http(s):// URL');
             throw new AuthenticationException('Unauthenticated.');
         }
     }

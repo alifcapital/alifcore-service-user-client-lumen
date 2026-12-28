@@ -37,7 +37,7 @@ $app->configure('user_client');
 add this line in Environments (.env):
 ```dotenv
 USER_CLIENT_SERVICE_NAME=alif-shop-settings #(every service had unique service_name)
-USER_SERVICE_BASE_URL=https://{host}/service_user #(URL of user service, https only)
+USER_SERVICE_BASE_URL=https://{host}/service_user #(URL of user service)
 USER_CLIENT_PUBLIC_KEY_TTL=60 #cache in seconds; after it the key is re-fetched (key rotation)
 USER_CLIENT_LEEWAY=0 #allowed clock skew in seconds for exp/nbf/iat
 ```
@@ -46,8 +46,8 @@ Optional:
 ```dotenv
 # Pin the RSA public key (PEM, "\n" allowed for line breaks) - it will never be fetched over the network
 USER_CLIENT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
-# Allow plain http:// USER_SERVICE_BASE_URL - local development only!
-USER_CLIENT_ALLOW_INSECURE_URL=false
+# Allow plain http:// USER_SERVICE_BASE_URL (default true; set false to require https)
+USER_CLIENT_ALLOW_INSECURE_URL=true
 ```
 
 Tokens must contain `exp`; `nbf`/`iat` (if present) are validated too.

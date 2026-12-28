@@ -11,7 +11,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Edit to set the service's url (must be https://)
+    | Edit to set the service's url (http:// or https://)
     |--------------------------------------------------------------------------
 
      */
@@ -19,11 +19,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Allow plain http:// for user_service_url (local development only!)
+    | Allow plain http:// for user_service_url (default: true, set false to require https)
     |--------------------------------------------------------------------------
 
      */
-    'allow_insecure_url' => env('USER_CLIENT_ALLOW_INSECURE_URL', false),
+    'allow_insecure_url' => env('USER_CLIENT_ALLOW_INSECURE_URL', true),
 
     /*
     |--------------------------------------------------------------------------
